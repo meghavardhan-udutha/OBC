@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBC Certificate Application Form</title>
+<style>
+  :root{
+    --maroon:#7a1f2b;
+    --maroon-dark:#5c1620;
+    --ink:#222;
+    --line:#c9c2b8;
+    --bg:#f6f4ef;
+    --panel:#ffffff;
+    --accent:#2e6b5e;
+    --required:#b3261e;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.4;
+    padding-bottom:60px;
+  }
+  header{
+    background:var(--maroon);
+    color:#fff;
+    padding:22px 16px 18px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 4px;
+    font-size:1.4rem;
+    letter-spacing:.3px;
+  }
+  header .telugu{
+    font-size:1.15rem;
+    margin:2px 0;
+  }
+  header .note{
+    font-size:.85rem;
+    margin-top:8px;
+    opacity:.95;
+  }
+  .container{
+    max-width:960px;
+    margin:24px auto;
+    padding:0 14px;
+  }
+  fieldset.form-section{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    padding:16px 18px 18px;
+  }
+  legend{
+    font-weight:700;
+    color:var(--maroon-dark);
+    padding:0 8px;
+    font-size:1.02rem;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:14px 20px;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .field.full{
+    grid-column:1/-1;
+  }
+  label, .group-label{
+    font-size:.88rem;
+    font-weight:600;
+    color:#3a3a3a;
+  }
+  input[type=text], input[type=number], input[type=date],
+  input[type=tel], input[type=email], select, textarea{
+    padding:8px 9px;
+    border:1px solid #b8b2a6;
+    border-radius:4px;
+    font-size:.92rem;
+    font-family:inherit;
+    background:#fffefb;
+  }
+  textarea{resize:vertical; min-height:50px;}
+  input:focus, select:focus, textarea:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+  .radio-group, .checkbox-group{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .radio-options, .checkbox-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 18px;
+  }
+  .radio-options label, .checkbox-options label{
+    font-weight:400;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:.9rem;
+    color:var(--ink);
+  }
+  .req{color:var(--required);}
+  .hint{
+    font-size:.76rem;
+    color:#777;
+    font-style:italic;
+  }
+  .section-sub{
+    font-size:.86rem;
+    font-weight:700;
+    color:var(--accent);
+    margin:10px 0 2px;
+    grid-column:1/-1;
+  }
+  .btn-row{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:26px 0;
+  }
+  button{
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    padding:12px 26px;
+    font-size:.95rem;
+    font-weight:600;
+    font-family:inherit;
+  }
+  #submitBtn{
+    background:var(--maroon);
+    color:#fff;
+  }
+  #submitBtn:hover{background:var(--maroon-dark);}
+  #resetBtn{
+    background:#eee;
+    color:#333;
+    border:1px solid #ccc;
+  }
+  #downloadBtn{
+    background:var(--accent);
+    color:#fff;
+    display:none;
+  }
+  #downloadBtn:hover{background:#204d43;}
+  #editBtn{
+    background:#eee;
+    color:#333;
+    border:1px solid #ccc;
+    display:none;
+  }
+  #previewArea{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:20px;
+  }
+  #previewArea h2{
+    color:var(--maroon-dark);
+    margin-top:0;
+    font-size:1.2rem;
+    text-align:center;
+  }
+  .preview-section h3{
+    color:var(--maroon-dark);
+    border-bottom:1px solid var(--line);
+    padding-bottom:4px;
+    margin-top:20px;
+    font-size:1rem;
+  }
+  .preview-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:4px 0;
+    border-bottom:1px dashed #e3ded4;
+    font-size:.88rem;
+  }
+  .preview-row .plabel{
+    font-weight:600;
+    color:#555;
+    flex:1;
+  }
+  .preview-row .pvalue{
+    flex:1;
+    text-align:right;
+    word-break:break-word;
+  }
+  @media(max-width:600px){
+    header h1{font-size:1.15rem;}
+    .preview-row{flex-direction:column;}
+    .preview-row .pvalue{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OBC CERTIFICATE APPLICATION FORM</h1>
+  <div class="telugu">ఓబీసీ సర్టిఫికేట్ దరఖాస్తు ఫారం</div>
+  <div class="note">* ఈ గుర్తు ఉన్నవి తప్పనిసరిగా పూరించ వలెను &nbsp;|&nbsp; Fields marked with * are mandatory</div>
+</header>
+
+<div class="container">
+<form id="obcForm">
+
+  <!-- 1. Applicant Details -->
+  <fieldset class="form-section">
+    <legend>1. Applicant Details / దరఖాస్తుదారు వివరాలు</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="applicantName">Applicant Name <span class="req">*</span></label>
+        <input type="text" id="applicantName" required>
+      </div>
+      <div class="field">
+        <label for="sOf">S/O &nbsp;(Son/Daughter of) <span class="req">*</span></label>
+        <input type="text" id="sOf" required>
+      </div>
+      <div class="field radio-group" data-group-label="Gender">
+        <span class="group-label">Gender <span class="req">*</span></span>
+        <div class="radio-options">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="dob" required>
+      </div>
+      <div class="field">
+        <label for="mobile">Mobile Number <span class="req">*</span></label>
+        <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile" required>
+      </div>
+      <div class="field">
+        <label for="aadhar">AADHAR Card No <span class="req">*</span></label>
+        <input type="text" id="aadhar" pattern="[0-9]{12}" maxlength="12" placeholder="12 digit Aadhar" required>
+      </div>
+      <div class="field radio-group" data-group-label="Delivery Type">
+        <span class="group-label">Delivery Type</span>
+        <div class="radio-options">
+          <label><input type="radio" name="deliveryType" value="Manual"> Manual</label>
+          <label><input type="radio" name="deliveryType" value="Local Post"> Local Post</label>
+          <label><input type="radio" name="deliveryType" value="Non Local Post"> Non Local Post</label>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 2. Permanent Address -->
+  <fieldset class="form-section">
+    <legend>2. Permanent Address</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="permDoorNo">Door No.</label>
+        <input type="text" id="permDoorNo">
+      </div>
+      <div class="field">
+        <label for="permLocality">Locality / Land Mark</label>
+        <input type="text" id="permLocality">
+      </div>
+      <div class="field">
+        <label for="permDistrict">District <span class="req">*</span></label>
+        <input type="text" id="permDistrict" required>
+      </div>
+      <div class="field">
+        <label for="permMandal">Mandal <span class="req">*</span></label>
+        <input type="text" id="permMandal" required>
+      </div>
+      <div class="field">
+        <label for="permVillage">Village <span class="req">*</span></label>
+        <input type="text" id="permVillage" required>
+      </div>
+      <div class="field">
+        <label for="permPincode">Pin Code</label>
+        <input type="text" id="permPincode" pattern="[0-9]{6}" maxlength="6">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 3. Present Address -->
+  <fieldset class="form-section">
+    <legend>3. Present (Postal) Address</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="presDoorNo">D.No</label>
+        <input type="text" id="presDoorNo">
+      </div>
+      <div class="field">
+        <label for="presLocality">Locality</label>
+        <input type="text" id="presLocality">
+      </div>
+      <div class="field">
+        <label for="presMandal">Mandal</label>
+        <input type="text" id="presMandal">
+      </div>
+      <div class="field">
+        <label for="presDistrict">District</label>
+        <input type="text" id="presDistrict">
+      </div>
+      <div class="field">
+        <label for="presVillage">Village</label>
+        <input type="text" id="presVillage">
+      </div>
+      <div class="field">
+        <label for="presPincode">Pincode</label>
+        <input type="text" id="presPincode" pattern="[0-9]{6}" maxlength="6">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 4. Caste Certificate Details -->
+  <fieldset class="form-section">
+    <legend>4. Caste Certificate Details</legend>
+    <div class="grid">
+      <div class="field radio-group" data-group-label="Issued Caste Certificate In Past">
+        <span class="group-label">Issued Caste Certificate In Past <span class="req">*</span></span>
+        <div class="radio-options">
+          <label><input type="radio" name="issuedPast" value="Yes" required> Yes</label>
+          <label><input type="radio" name="issuedPast" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="casteClaimed">Caste Claimed <span class="req">*</span> <span class="hint">(Example "Reddy")</span></label>
+        <input type="text" id="casteClaimed" required>
+      </div>
+      <div class="field">
+        <label for="subCaste">Sub-Caste</label>
+        <input type="text" id="subCaste">
+      </div>
+      <div class="field">
+        <label for="casteCategory">Caste Category <span class="req">*</span></label>
+        <input type="text" id="casteCategory" value="OBC" required>
+      </div>
+      <div class="field radio-group" data-group-label="Education Certificate Contains Caste">
+        <span class="group-label">Education Certificate Contains Caste <span class="req">*</span></span>
+        <div class="radio-options">
+          <label><input type="radio" name="eduCertCaste" value="Yes" required> Yes</label>
+          <label><input type="radio" name="eduCertCaste" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field radio-group" data-group-label="Religion">
+        <span class="group-label">Religion <span class="req">*</span></span>
+        <div class="radio-options">
+          <label><input type="radio" name="religion" value="Hindu" required> Hindu</label>
+          <label><input type="radio" name="religion" value="Christian"> Christian</label>
+          <label><input type="radio" name="religion" value="Muslim"> Muslim</label>
+          <label><input type="radio" name="religion" value="Other"> Other</label>
+        </div>
+      </div>
+      <div class="field radio-group" data-group-label="Purpose of Caste Certificate">
+        <span class="group-label">Purpose of Caste Certificate <span class="req">*</span></span>
+        <div class="radio-options">
+          <label><input type="radio" name="purposeGovt" value="State Government" required> State Government</label>
+          <label><input type="radio" name="purposeGovt" value="Central Government"> Central Government</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="familyIncome">Family Income <span class="req">*</span></label>
+        <input type="text" id="familyIncome" required>
+      </div>
+      <div class="field">
+        <label for="occupationGroup">Occupation Group</label>
+        <input type="text" id="occupationGroup">
+      </div>
+      <div class="field">
+        <label for="serialNoCentralList">Serial Number of Caste in Central List of OBCs</label>
+        <input type="text" id="serialNoCentralList">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 5. Family Details -->
+  <fieldset class="form-section">
+    <legend>5. Family Details</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="fatherName">Name of the Father</label>
+        <input type="text" id="fatherName">
+      </div>
+      <div class="field">
+        <label for="motherName">Name of the Mother</label>
+        <input type="text" id="motherName">
+      </div>
+      <div class="field">
+        <label for="husbandName">Name of the Husband</label>
+        <input type="text" id="husbandName">
+      </div>
+      <div class="field radio-group" data-group-label="Status of Parent(s) / Husband">
+        <span class="group-label">Status of Parent(s) / Husband</span>
+        <div class="radio-options">
+          <label><input type="radio" name="parentStatus" value="Father"> Father</label>
+          <label><input type="radio" name="parentStatus" value="Mother"> Mother</label>
+          <label><input type="radio" name="parentStatus" value="Husband"> Husband</label>
+          <label><input type="radio" name="parentStatus" value="Wife"> Wife</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="familyMembers">Family Members Consisting</label>
+        <textarea id="familyMembers" placeholder="List family members"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 6. Government Service / Employment -->
+  <fieldset class="form-section">
+    <legend>6. Government Service Details (of Parent/Husband)</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="constPost">Constitutional Post (if any)</label>
+        <input type="text" id="constPost">
+      </div>
+      <div class="field">
+        <label for="designation1">Designation</label>
+        <input type="text" id="designation1">
+      </div>
+      <div class="field radio-group" data-group-label="Services">
+        <span class="group-label">Services</span>
+        <div class="radio-options">
+          <label><input type="radio" name="servicesType" value="Central"> Central</label>
+          <label><input type="radio" name="servicesType" value="State"> State</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="designation2">Designation (Services)</label>
+        <input type="text" id="designation2">
+      </div>
+      <div class="field">
+        <label for="scaleOfPay1">Scale of Pay, including Clarification if any</label>
+        <input type="text" id="scaleOfPay1">
+      </div>
+      <div class="field">
+        <label for="dateAppointment">Date of Appointment to Post</label>
+        <input type="date" id="dateAppointment">
+      </div>
+      <div class="field">
+        <label for="ageAtPromotion">Age at the time of Promotion to Class I post (if applicable)</label>
+        <input type="text" id="ageAtPromotion">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 7. International Organization Employment -->
+  <fieldset class="form-section">
+    <legend>7. Employment in International Organisation (UN, UNICEF, WHO etc.)</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="intlOrgName">Name of the Organization</label>
+        <input type="text" id="intlOrgName">
+      </div>
+      <div class="field">
+        <label for="intlDesignation">Designation</label>
+        <input type="text" id="intlDesignation">
+      </div>
+      <div class="field">
+        <label for="intlFrom">Period of Service - From</label>
+        <input type="date" id="intlFrom">
+      </div>
+      <div class="field">
+        <label for="intlTo">Period of Service - To</label>
+        <input type="date" id="intlTo">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 8. Death / Permanent Incapacitation -->
+  <fieldset class="form-section">
+    <legend>8. Death / Permanent Incapacitation (omit if not applicable)</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="deathDate">Date of Death / Permanent Incapacitation putting an Officer Out of Service</label>
+        <input type="date" id="deathDate">
+      </div>
+      <div class="field full">
+        <label for="incapacitationDetails">Details of Permanent Incapacitation</label>
+        <textarea id="incapacitationDetails"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 9. Employment in Public Sector Undertaking -->
+  <fieldset class="form-section">
+    <legend>9. Employment in Public Sector Undertaking etc.</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="psuOrgName">Name of the Organization</label>
+        <input type="text" id="psuOrgName">
+      </div>
+      <div class="field">
+        <label for="psuDesignation">Designation</label>
+        <input type="text" id="psuDesignation">
+      </div>
+      <div class="field">
+        <label for="psuDate">Date of Appointment to the Post</label>
+        <input type="date" id="psuDate">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 10. Armed Forces -->
+  <fieldset class="form-section">
+    <legend>10. Armed Forces (including Para Military Forces)</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="armedDesignation">Designation</label>
+        <input type="text" id="armedDesignation">
+      </div>
+      <div class="field">
+        <label for="armedScalePay">Scale of Pay</label>
+        <input type="text" id="armedScalePay">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 11. Professional Class -->
+  <fieldset class="form-section">
+    <legend>11. Professional Class (Trade, Business & Industry)</legend>
+    <div class="grid">
+      <div class="field full">
+        <label for="occupationProfession">Occupation / Profession</label>
+        <input type="text" id="occupationProfession">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 12. Property Owners - Agricultural -->
+  <fieldset class="form-section">
+    <legend>12. Property Owners — Agricultural Land</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="agriLocation">Location</label>
+        <input type="text" id="agriLocation">
+      </div>
+      <div class="field">
+        <label for="agriSize">Size of Holding</label>
+        <input type="text" id="agriSize">
+      </div>
+      <div class="field">
+        <label for="irrigatedType">Irrigated - Type of Irrigation Land</label>
+        <input type="text" id="irrigatedType">
+      </div>
+      <div class="field">
+        <label for="unirrigated">Unirrigated Land</label>
+        <input type="text" id="unirrigated">
+      </div>
+      <div class="field">
+        <label for="pctIrrigatedCeiling">% of Irrigated Land Holding to Statutory Ceiling Limit</label>
+        <input type="text" id="pctIrrigatedCeiling">
+      </div>
+      <div class="field">
+        <label for="totalIrrigatedConv">Total Irrigated Land Holding (Conversion basis, if both types)</label>
+        <input type="text" id="totalIrrigatedConv">
+      </div>
+      <div class="field">
+        <label for="pctTotalIrrigated">% of Total Irrigated Land Holding to Statutory Ceiling</label>
+        <input type="text" id="pctTotalIrrigated">
+      </div>
+      <div class="field full hint">To be certified by District Revenue Officer not lower than Mandal Revenue Officer / Tahsildar</div>
+    </div>
+  </fieldset>
+
+  <!-- 13. Plantation -->
+  <fieldset class="form-section">
+    <legend>13. Plantation</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="plantCrops">Crops / Fruits</label>
+        <input type="text" id="plantCrops">
+      </div>
+      <div class="field">
+        <label for="plantLocation">Location</label>
+        <input type="text" id="plantLocation">
+      </div>
+      <div class="field">
+        <label for="plantArea">Area of Plantation</label>
+        <input type="text" id="plantArea">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 14. Vacant Land / Building Urban -->
+  <fieldset class="form-section">
+    <legend>14. Vacant Land and/or Building in Urban Area</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="urbanLocation">Location of Property</label>
+        <input type="text" id="urbanLocation">
+      </div>
+      <div class="field">
+        <label for="urbanDetails">Details of Property</label>
+        <input type="text" id="urbanDetails">
+      </div>
+      <div class="field">
+        <label for="urbanUse">Use to which it is put</label>
+        <input type="text" id="urbanUse">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 15. Income / Wealth -->
+  <fieldset class="form-section">
+    <legend>15. Income / Wealth</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="annualIncome">Annual Income from all Sources (Family Income, excluding Salaries & Agrl. Land Income)</label>
+        <input type="text" id="annualIncome">
+      </div>
+      <div class="field radio-group" data-group-label="Whether Tax Paid">
+        <span class="group-label">Whether Tax Paid</span>
+        <div class="radio-options">
+          <label><input type="radio" name="taxPaid" value="Yes"> Yes</label>
+          <label><input type="radio" name="taxPaid" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field radio-group" data-group-label="Whether Covered in Wealth Tax Act">
+        <span class="group-label">Whether Covered in Wealth Tax Act</span>
+        <div class="radio-options">
+          <label><input type="radio" name="wealthTax" value="Yes"> Yes</label>
+          <label><input type="radio" name="wealthTax" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field full">
+        <label for="wealthTaxDetails">If so, Furnish Details</label>
+        <textarea id="wealthTaxDetails"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 16. Additional Info -->
+  <fieldset class="form-section">
+    <legend>16. Additional Information</legend>
+    <div class="grid">
+      <div class="field full">
+        <label for="otherInfo">Any Other Information</label>
+        <textarea id="otherInfo"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 17. Documents Enclosed -->
+  <fieldset class="form-section">
+    <legend>17. Documents Enclosed</legend>
+    <div class="grid">
+      <div class="field checkbox-group full" data-group-label="Documents Enclosed">
+        <span class="group-label">Documents Enclosed (any one of Ration Card/Aadhar/EPIC #, tick all that apply)</span>
+        <div class="checkbox-options">
+          <label><input type="checkbox" name="docs" value="Application Form"> Application Form *</label>
+          <label><input type="checkbox" name="docs" value="Ration Card / AADHAR Card / EPIC Card"> Ration Card / AADHAR Card / EPIC Card #</label>
+          <label><input type="checkbox" name="docs" value="Applicant Father/Mother Property Particulars"> Applicant Father/Mother Property Particulars #</label>
+          <label><input type="checkbox" name="docs" value="Applicant Father/Mother Employment Particulars / Income Tax Returns"> Applicant Father/Mother Employment Particulars/Income Tax Returns (for professionals) #</label>
+        </div>
+        <div class="hint">* mandatory &nbsp; # any one of them</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 18. Contact & Declaration -->
+  <fieldset class="form-section">
+    <legend>18. Contact Details &amp; Declaration</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="landline">Landline Number</label>
+        <input type="tel" id="landline">
+      </div>
+      <div class="field">
+        <label for="mobileContact">Mobile Number (Contact)</label>
+        <input type="tel" id="mobileContact" pattern="[0-9]{10}" maxlength="10">
+      </div>
+      <div class="field">
+        <label for="emailId">E-Mail ID</label>
+        <input type="email" id="emailId">
+      </div>
+      <div class="field">
+        <label for="place">Place</label>
+        <input type="text" id="place">
+      </div>
+      <div class="field">
+        <label for="declDate">Dated</label>
+        <input type="date" id="declDate">
+      </div>
+      <div class="field full hint">
+        I certify that the above said particulars are true to the best of my knowledge and belief and that I do not belong to CREAMY LAYER of OBCs and am eligible to be considered for posts reserved for OBCs.
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="btn-row">
+    <button type="submit" id="submitBtn">Submit &amp; Preview</button>
+    <button type="reset" id="resetBtn">Reset Form</button>
+  </div>
+</form>
+
+<div id="previewArea">
+  <h2>Application Preview</h2>
+  <div id="previewContent"></div>
+  <div class="btn-row">
+    <button id="editBtn">Edit Form</button>
+    <button id="downloadBtn">Download as PDF</button>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const form = document.getElementById('obcForm');
+const previewArea = document.getElementById('previewArea');
+const previewContent = document.getElementById('previewContent');
+const downloadBtn = document.getElementById('downloadBtn');
+const editBtn = document.getElementById('editBtn');
+
+function collectData(){
+  const sections = document.querySelectorAll('fieldset.form-section');
+  const data = [];
+  sections.forEach(fs=>{
+    const legend = fs.querySelector('legend').textContent.trim();
+    const items = [];
+    fs.querySelectorAll('.field').forEach(f=>{
+      if(f.classList.contains('radio-group')){
+        const label = f.dataset.groupLabel;
+        const checked = f.querySelector('input[type=radio]:checked');
+        items.push([label, checked ? checked.value : '-']);
+      } else if(f.classList.contains('checkbox-group')){
+        const label = f.dataset.groupLabel;
+        const checked = [...f.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+        items.push([label, checked.length ? checked.join(', ') : '-']);
+      } else if(f.classList.contains('hint') && !f.querySelector('input,select,textarea')){
+        // static note, skip
+      } else {
+        const inp = f.querySelector('input,select,textarea');
+        if(inp){
+          const lbl = f.querySelector('label');
+          let labelText = lbl ? lbl.textContent.replace('*','').trim() : inp.id;
+          items.push([labelText, inp.value ? inp.value : '-']);
+        }
+      }
+    });
+    if(items.length) data.push({section: legend, items});
+  });
+  return data;
+}
+
+function renderPreview(data){
+  previewContent.innerHTML = '';
+  data.forEach(sec=>{
+    const h3 = document.createElement('h3');
+    h3.textContent = sec.section;
+    previewContent.appendChild(h3);
+    const wrap = document.createElement('div');
+    wrap.className = 'preview-section';
+    sec.items.forEach(([label, value])=>{
+      const row = document.createElement('div');
+      row.className = 'preview-row';
+      row.innerHTML = `<span class="plabel">${label}</span><span class="pvalue">${value}</span>`;
+      wrap.appendChild(row);
+    });
+    previewContent.appendChild(wrap);
+  });
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+  const data = collectData();
+  renderPreview(data);
+  form.style.display = 'none';
+  previewArea.style.display = 'block';
+  downloadBtn.style.display = 'inline-block';
+  editBtn.style.display = 'inline-block';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+editBtn.addEventListener('click', function(){
+  previewArea.style.display = 'none';
+  form.style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+downloadBtn.addEventListener('click', function(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:'pt', format:'a4'});
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const margin = 40;
+  let y = 50;
+
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(15);
+  doc.text('OBC CERTIFICATE APPLICATION', pageWidth/2, y, {align:'center'});
+  y += 22;
+
+  const data = collectData();
+
+  data.forEach(sec=>{
+    if(y > 760){ doc.addPage(); y = 50; }
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(122,31,43);
+    doc.text(sec.section, margin, y);
+    y += 8;
+    doc.setDrawColor(200,195,185);
+    doc.line(margin, y, pageWidth-margin, y);
+    y += 14;
+
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(30,30,30);
+
+    sec.items.forEach(([label, value])=>{
+      if(y > 780){ doc.addPage(); y = 50; }
+      const labelLines = doc.splitTextToSize(label + ':', 240);
+      const valueLines = doc.splitTextToSize(String(value), pageWidth - margin*2 - 250);
+      doc.setFont('helvetica','bold');
+      doc.text(labelLines, margin, y);
+      doc.setFont('helvetica','normal');
+      doc.text(valueLines, margin + 250, y);
+      const linesUsed = Math.max(labelLines.length, valueLines.length);
+      y += linesUsed * 13 + 4;
+    });
+    y += 8;
+  });
+
+  doc.save('OBC_Certificate_Application.pdf');
+});
+</script>
+
+</body>
+</html>
